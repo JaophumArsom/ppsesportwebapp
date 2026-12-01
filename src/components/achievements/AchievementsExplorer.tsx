@@ -1,9 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Filter, X } from "lucide-react";
-import { AchievementCard } from "@/components/achievements/AchievementCard";
+import { AchievementGroups } from "@/components/achievements/AchievementGroups";
 
 import type { Achievement, GameId } from "@/types";
 import { cn, yearOf } from "@/lib/utils";
@@ -30,8 +29,7 @@ export function AchievementsExplorer({
     () =>
       achievements.filter((item) => {
         const matchGame = game === "all" || item.game === game;
-        const matchYear =
-          year === "all" || yearOf(item.date) === year;
+        const matchYear = year === "all" || yearOf(item.date) === year;
         return matchGame && matchYear;
       }),
     [achievements, game, year],
@@ -49,7 +47,7 @@ export function AchievementsExplorer({
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 pr-1 text-[11px] font-bold uppercase tracking-[0.16em] text-ink-mute">
             <Filter className="h-3.5 w-3.5" />
-            เกม
+            หมวดเกม
           </span>
           {gameFilters.map((item) => (
             <button
@@ -96,63 +94,30 @@ export function AchievementsExplorer({
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-ink-mute">
           แสดง{" "}
-          <span className="font-semibold text-ink">
-            {filtered.length}
-          </span>{" "}
+          <span className="font-semibold text-ink">{filtered.length}</span>{" "}
           ผลการแข่งขัน
           {filtered.length !== achievements.length ? (
             <span className="text-ink-mute"> จากทั้งหมด {achievements.length}</span>
           ) : null}
         </p>
-        <div className="flex items-center gap-3">
-          {game !== "all" || year !== "all" ? (
-            <button
-              type="button"
-              onClick={reset}
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink-mute transition-colors hover:text-ink"
-            >
-              <X className="h-3.5 w-3.5" />
-              ล้างตัวกรอง
-            </button>
-          ) : null}
-        </div>
-      </div>
-
-      {/* -------------------------------- Grid ------------------------------- */}
-      <motion.div layout className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {filtered.map((achievement) => (
-            <motion.div
-              key={achievement.id}
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <AchievementCard achievement={achievement} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-
-      {filtered.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-ink/15 bg-sky-soft/50 px-6 py-14 text-center">
-          <p className="font-display text-lg font-bold text-ink">
-            ไม่พบผลการแข่งขันที่ตรงกับตัวกรอง
-          </p>
-          <p className="mt-2 text-[13px] text-ink-mute">
-            ลองเลือกเกมหรือปีอื่น หรือกดล้างตัวกรองเพื่อดูผลการแข่งขันทั้งหมด
-          </p>
+        {game !== "all" || year !== "all" ? (
           <button
             type="button"
             onClick={reset}
-            className="mt-5 rounded-full bg-ink px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1b3767]"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink-mute transition-colors hover:text-ink"
           >
+            <X className="h-3.5 w-3.5" />
             ล้างตัวกรอง
           </button>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
+
+      {/* ------------------------------ Groups ------------------------------- */}
+      <AchievementGroups
+        className="mt-6"
+        achievements={filtered}
+        games={game === "all" ? undefined : [game]}
+      />
     </div>
   );
 }

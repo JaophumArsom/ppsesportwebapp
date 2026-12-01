@@ -17,7 +17,7 @@ import { Media } from "@/components/ui/Media";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { MemberCard } from "@/components/members/MemberCard";
-import { AchievementCard } from "@/components/achievements/AchievementCard";
+import { AchievementList } from "@/components/achievements/AchievementList";
 import { categoryLabel, rosterTypeLabel } from "@/data/member-meta";
 import { getGameLabel } from "@/data/game-meta";
 import { getMember, getMembers } from "@/lib/collections";
@@ -77,7 +77,7 @@ export default async function MemberProfilePage({ params }: PageProps) {
             สามารถติดต่อผ่านช่องทางของสังกัดได้
           </p>
           <Button href="/members" className="mt-8" variant="outline" size="lg">
-            ดูสมาชิกทั้งหมด
+            ดู Lineup ทั้งหมด
           </Button>
         </div>
       </section>
@@ -135,7 +135,7 @@ export default async function MemberProfilePage({ params }: PageProps) {
             className="group inline-flex items-center gap-2 text-[13px] font-semibold text-ink-mute transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-            สมาชิกทั้งหมด
+            Lineup ทั้งหมด
           </Link>
 
           <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-14">
@@ -283,16 +283,9 @@ export default async function MemberProfilePage({ params }: PageProps) {
               />
             </Reveal>
 
-            <RevealGroup
-              className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-              stagger={0.07}
-            >
-              {results.map((achievement) => (
-                <RevealItem key={achievement.id}>
-                  <AchievementCard achievement={achievement} compact />
-                </RevealItem>
-              ))}
-            </RevealGroup>
+            <Reveal delay={0.06}>
+              <AchievementList achievements={results} compact />
+            </Reveal>
 
             <Reveal delay={0.08}>
               <div className="mt-8">
@@ -345,7 +338,7 @@ export default async function MemberProfilePage({ params }: PageProps) {
                   href="/members"
                   className="group inline-flex items-center gap-2 text-sm font-semibold text-ink"
                 >
-                  ดูสมาชิกทั้งหมด
+                  ดู Lineup ทั้งหมด
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </div>

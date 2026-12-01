@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/Primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { MemberCard } from "@/components/members/MemberCard";
@@ -8,7 +7,6 @@ import { getMembers } from "@/lib/collections";
 
 export async function MembersSection() {
   const members = await getMembers();
-  const featured = members.slice(0, 8);
 
   return (
     <section className="relative overflow-hidden bg-sky-soft/45 py-20 lg:py-28">
@@ -20,25 +18,14 @@ export async function MembersSection() {
       <div className="container-page">
         <Reveal>
           <SectionHeading
-            eyebrow="สมาชิกของเรา"
+            eyebrow="ทีม PPS ESPORTS"
             title={
               <>
-                สมาชิก{" "}
-                <span className="text-gradient-soft">ภายในทีม</span>
+                Lineup{" "}
+                <span className="text-gradient-soft">ของเรา</span>
               </>
             }
-            description="นักกีฬา โค้ช และผู้จัดการทีมที่อยู่เบื้องหลังทุกการแข่งขัน"
-            action={
-              <Link
-                href="/members"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-ink-soft"
-              >
-                สมาชิกทั้งหมด
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink/12 bg-white transition-all duration-300 group-hover:border-ink/25 group-hover:bg-gradient-to-br group-hover:from-pink-soft group-hover:to-sky-soft">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
-              </Link>
-            }
+            description="นักกีฬา โค้ช และสตาฟฟ์ที่อยู่เบื้องหลังทุกแมตช์"
           />
         </Reveal>
 
@@ -72,27 +59,12 @@ export async function MembersSection() {
         </RevealGroup>
 
         <RevealGroup className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
-          {featured.map((member) => (
+          {members.map((member) => (
             <RevealItem key={member.slug}>
               <MemberCard member={member} />
             </RevealItem>
           ))}
         </RevealGroup>
-
-        <Reveal delay={0.1}>
-          <div className="mt-10 flex flex-col items-center justify-center gap-2 text-center">
-            <Users className="h-5 w-5 text-ink-mute" />
-            <p className="text-[13px] text-ink-mute">
-              แสดง {featured.length} จากทั้งหมด {members.length} ท่าน —{" "}
-              <Link
-                href="/members"
-                className="font-semibold text-ink underline decoration-pink decoration-2 underline-offset-4 transition-colors hover:text-ink-soft"
-              >
-                ดูสมาชิกทั้งหมด
-              </Link>
-            </p>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

@@ -17,14 +17,37 @@ export type MemberCategory = "rov" | "freefire";
 /** ประเภทของผู้เล่นในทีม */
 export type RosterType = "starter" | "substitute" | "coach" | "manager";
 
-/** Rank highlight tier — drives the colour of the achievement badge. */
+/** ประเภทผลการแข่งขัน — ใช้กำหนดสีและป้ายกำกับผลลัพธ์ */
 export type RankTier =
+  /* อันดับ / ถ้วย */
   | "champion"
   | "runner-up"
+  | "runner-up-2"
   | "third"
+  | "fourth"
   | "top3"
+  | "top4"
+  | "top5"
+  | "top6"
+  /* รอบการแข่งขัน */
   | "top8"
-  | "qualify";
+  | "top10"
+  | "top12"
+  | "top16"
+  | "top32"
+  | "top64"
+  | "grand-final"
+  | "semifinal"
+  | "group-stage"
+  | "playoff"
+  | "qualified"
+  | "participated"
+  /* รางวัลพิเศษ */
+  | "mvp"
+  | "best-team"
+  | "fair-play"
+  | "special"
+  | "other";
 
 /** Competition scope of an achievement. */
 export type TournamentScope =

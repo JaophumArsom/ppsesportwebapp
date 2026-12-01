@@ -14,8 +14,8 @@ import { getAchievementsByGame } from "@/lib/collections";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "สายเกม",
-  description: `สายเกมของ ${site.name} — Arena of Valor (RoV) และ Free Fire`,
+  title: "สนามแข่ง",
+  description: `สนามที่ ${site.name} ลงแข่ง — Arena of Valor (RoV) และ Free Fire`,
 };
 
 export const dynamic = "force-dynamic";
@@ -30,16 +30,15 @@ export default async function GamesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="สายเกมของเรา"
+        eyebrow="ARENA / สายเกม"
         title={
           <>
-            เกมที่เรา{" "}
-            <span className="text-gradient-soft">แข่งขัน</span>
+            สนามที่เรา <span className="text-gradient-soft">ลงแข่ง</span>
           </>
         }
-        description="แต่ละสายเกมมีทีม ตารางซ้อม และเป้าหมายของตัวเอง เลือกสายเกมเพื่อดูรายละเอียด"
+        description="แต่ละสนามมีทีม ตารางซ้อม และเป้าหมายของตัวเอง เลือกสายเกมเพื่อดูรายละเอียด"
         meta={[
-          { label: "สายเกม", value: String(gameList.length).padStart(2, "0") },
+          { label: "สนาม", value: String(gameList.length).padStart(2, "0") },
           {
             label: "เกม",
             value: games.map((g) => g.name.split(" ")[0]).join(" · "),

@@ -7,8 +7,8 @@ import { getMembers } from "@/lib/collections";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "สมาชิก",
-  description: `นักกีฬา โค้ช ผู้จัดการทีม ${site.name}`,
+  title: "Lineup ทีม",
+  description: `Lineup นักกีฬา โค้ช และสตาฟฟ์ ${site.name}`,
 };
 
 export const dynamic = "force-dynamic";
@@ -19,16 +19,16 @@ export default async function MembersPage() {
   return (
     <>
       <PageHeader
-        eyebrow="คนที่อยู่เบื้องหลังทีม"
+        eyebrow="ทีม PPS ESPORTS"
         title={
           <>
-            พบกับ{" "}
-            <span className="text-gradient-soft">ทีมของเรา</span>
+            Lineup{" "}
+            <span className="text-gradient-soft">ของเรา</span>
           </>
         }
-        description="ทุกคนในสังกัด — นักกีฬา โค้ช ผู้จัดการทีม"
+        description="ทุกคนในสังกัด — นักกีฬา โค้ช และสตาฟฟ์"
         meta={[
-          { label: "สมาชิกทั้งหมด", value: String(members.length).padStart(2, "0") },
+          { label: "คนใน Lineup", value: String(members.length).padStart(2, "0") },
           {
             label: "กลุ่มงาน",
             value: String(memberCategories.length).padStart(2, "0"),
@@ -38,7 +38,7 @@ export default async function MembersPage() {
 
       <section className="bg-white py-16 lg:py-20">
         <div className="container-page">
-          <h2 className="sr-only">รายชื่อสมาชิกทั้งหมดของ PPS Esport</h2>
+          <h2 className="sr-only">Lineup ทั้งหมดของ PPS Esports</h2>
           <Suspense
             fallback={
               <div className="h-72 animate-pulse rounded-2xl bg-sky-soft/60" />

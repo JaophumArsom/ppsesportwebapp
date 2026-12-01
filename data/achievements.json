@@ -1,26 +1,74 @@
 [
   {
     "id": "ach-001",
-    "tournament": "AIS ESPORTS S SERIES 2026 LOWER NORTH",
+    "tournament": " AIS eSports S Series 2026 : Lower North",
     "game": "rov",
-    "rank": "รางวัลชนะเลิศ",
+    "rank": "จบอันดับ 1 — ชนะเลิศ",
     "tier": "champion",
     "scope": "regional",
     "date": "2026-08-29",
     "teamName": "PPS Esport (ROV)",
     "image": "/images/achievements/ach-001-champion.jpg",
-    "note": ""
+    "note": null
   },
   {
     "id": "ach-002",
-    "tournament": "AIS ESPORTS S SERIES 2026 PHICHIT",
+    "tournament": " AIS eSports S Series 2026 : Phichit",
     "game": "rov",
-    "rank": "รองชนะเลิศอันดับ 1",
+    "rank": "จบอันดับ 2 — รองชนะเลิศอันดับ 1",
     "tier": "runner-up",
     "scope": "province",
     "date": "2026-08-05",
     "teamName": "PPS Esport (ROV)",
     "image": "/images/achievements/ach-002-runner-up.png",
+    "note": null
+  },
+  {
+    "id": "ach-003",
+    "tournament": "FREE FIRE YOUNG TOURNAMENT CS 19",
+    "game": "freefire",
+    "rank": "จบอันดับ 3-4",
+    "tier": "top3",
+    "scope": "national",
+    "date": "2026-11-18",
+    "teamName": "PPS Esports (FreeFire)",
+    "image": null,
+    "note": null
+  },
+  {
+    "id": "ach-004",
+    "tournament": "SAAT ESPORT ROV CUP 2026 พิจิตร",
+    "game": "rov",
+    "rank": "ชนะเลิศ",
+    "tier": "champion",
+    "scope": "regional",
+    "date": "2026-09-08",
+    "teamName": "PPS Esport (ROV)",
+    "image": null,
+    "note": ""
+  },
+  {
+    "id": "ach-005",
+    "tournament": "SAAT ESPORT ROV CUP 2026 ภาคเหนือ",
+    "game": "rov",
+    "rank": "ผ่านเข้ารอบ 8 ทีมสุดท้าย",
+    "tier": "top8",
+    "scope": "regional",
+    "date": "2026-09-18",
+    "teamName": "PPS Esport (ROV)",
+    "image": null,
+    "note": "มีสิทธิ์เข้าแข่งขันรอบระดับประเทศ"
+  },
+  {
+    "id": "ach-006",
+    "tournament": "AIS eSports S Series Thailand Championship 2026 by Dutch Mill",
+    "game": "rov",
+    "rank": "ผ่านเข้ารอบ 16 ทีมสุดท้าย",
+    "tier": "top16",
+    "scope": "national",
+    "date": "2026-10-31",
+    "teamName": "PPS Esport (RoV)",
+    "image": null,
     "note": ""
   }
 ]

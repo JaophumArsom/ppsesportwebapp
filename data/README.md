@@ -87,12 +87,12 @@
 | `id` | เช่น `ach-001` (ห้ามซ้ำ) |
 | `tournament` | ชื่อรายการแข่งขัน |
 | `game` | `rov` · `freefire` |
-| `rank` | เช่น `อันดับ 1` |
-| `tier` | `champion` · `runner-up` · `third` · `top8` · `qualify` (กำหนดสีป้ายอันดับ) |
-| `scope` | `school` · `regional` · `national` · `international` |
+| `rank` | ข้อความผลการแข่งขัน เช่น `จบอันดับ 1 — คว้าแชมป์` หรือ `เข้ารอบ 16 ทีมสุดท้าย` |
+| `tier` | ประเภทผลลัพธ์ เช่น `champion` · `runner-up` · `third` · `top8` · `top16` · `semifinal` · `mvp` (ดูรายการทั้งหมดใน `src/data/achievement-meta.ts`) |
+| `scope` | `school` · `province` · `regional` · `national` · `international` |
 | `date` | `YYYY-MM-DD` (ใช้กรองตามปี) |
 | `teamName` | ชื่อทีมที่เข้าร่วม |
-| `image` | path หรือ `null` |
+| `image` | path หรือ `null` (เก็บไว้ได้ แต่ไม่แสดงผลบนเว็บแล้ว) |
 
 ### `games.json`
 

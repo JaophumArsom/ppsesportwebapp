@@ -5,8 +5,8 @@ import { getAchievements } from "@/lib/collections";
 import { yearOf } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "ผลงาน",
-  description: "ผลงาน อันดับ และรางวัลการแข่งขันของ PPS Esports",
+  title: "ไฮไลต์ผลงาน",
+  description: "ไฮไลต์ผลงานและผลการแข่งขันของ PPS Esports ในแต่ละสนาม",
 };
 
 export const dynamic = "force-dynamic";
@@ -27,14 +27,14 @@ export default async function AchievementsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="ผลงานการแข่งขัน"
+        eyebrow="ผลการแข่งขัน"
         title={
           <>
-            ผลงาน{" "}
-            <span className="text-gradient-soft">ของเรา</span>
+            ไฮไลต์{" "}
+            <span className="text-gradient-soft">ผลงาน</span>
           </>
         }
-        description="ผลการแข่งขัน อันดับ และรางวัลของ PPS Esports — ดูได้ตามสายเกมและปีการแข่งขัน"
+        description="ดูว่าทีมไปได้ถึงขั้นไหนในแต่ละแมตช์ — แยกตามสายเกมและปี กดเพื่อย่อหรือขยายรายละเอียด"
         meta={[
           { label: "ผลการแข่งขัน", value: String(summary.total).padStart(2, "0") },
           { label: "แชมป์", value: String(summary.champions).padStart(2, "0") },

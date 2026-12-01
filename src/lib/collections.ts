@@ -303,7 +303,7 @@ export async function createAchievement(
     ),
     tournament: input.tournament?.trim() || "ชื่อรายการแข่งขัน",
     game: input.game ?? "rov",
-    rank: input.rank?.trim() || "อันดับ 1",
+    rank: input.rank?.trim() || "จบอันดับ 1 — คว้าแชมป์",
     tier: input.tier ?? "champion",
     scope: input.scope ?? "regional",
     date: input.date || new Date().toISOString().slice(0, 10),

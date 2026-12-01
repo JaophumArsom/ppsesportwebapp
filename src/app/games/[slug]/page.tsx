@@ -15,7 +15,7 @@ import { Media } from "@/components/ui/Media";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { GameLogo } from "@/components/games/GameLogo";
 import { MemberCard } from "@/components/members/MemberCard";
-import { AchievementCard } from "@/components/achievements/AchievementCard";
+import { AchievementList } from "@/components/achievements/AchievementList";
 import { games } from "@/data/games-static";
 import {
   getAchievementsByGame,
@@ -83,7 +83,7 @@ export default async function GameDetailPage({ params }: PageProps) {
             className="group inline-flex items-center gap-2 text-[13px] font-semibold text-ink-mute transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-            ทุกสายเกม
+            ทุกสนาม
           </Link>
 
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
@@ -273,24 +273,13 @@ export default async function GameDetailPage({ params }: PageProps) {
             />
           </Reveal>
 
-          {results.length ? (
-            <RevealGroup
-              className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-              stagger={0.07}
-            >
-              {results.map((achievement) => (
-                <RevealItem key={achievement.id}>
-                  <AchievementCard achievement={achievement} />
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          ) : (
-            <Reveal delay={0.06}>
-              <p className="mt-10 text-center text-sm text-ink-mute">
-                ยังไม่มีข้อมูลผลการแข่งขันของสายเกมนี้
-              </p>
-            </Reveal>
-          )}
+          <Reveal delay={0.06}>
+            <AchievementList
+              className="mt-12"
+              achievements={results}
+              emptyText={`ยังไม่มีข้อมูลผลการแข่งขันของ ${game.name}`}
+            />
+          </Reveal>
 
           <Reveal delay={0.08}>
             <div className="mt-10 flex justify-center">
