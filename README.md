@@ -396,17 +396,25 @@ export const site = {
   id: "ach-001",
   tournament: "ชื่อรายการแข่งขันจริง",
   game: "rov",                        // rov | freefire
-  rank: "อันดับ 1",
-  tier: "champion",                   // champion | runner-up | third | top3 | top8 | qualify
-  scope: "national",                  // school | regional | national | international
+  rank: "จบอันดับ 1 — คว้าแชมป์",       // เขียนผลลัพธ์ก่อน ตามด้วยอันดับ/รางวัล
+  tier: "champion",                   // ดู-rank-tier-ด้านล่าง
+  scope: "national",                  // school | province | regional | national | international
   date: "2025-11-08",                 // รูปแบบ YYYY-MM-DD (ใช้กรองตามปี)
   teamName: "PPS ROV",
-  image: "/images/achievements/ach-001.jpg",
+  image: null,                        // เก็บไว้ได้ แต่ไม่ได้แสดงผลบนเว็บแล้ว
   note: "หมายเหตุ",
 }
 ```
 
-ระดับ `tier` จะกำหนดสีของป้ายอันดับให้อัตโนมัติ (ดู `tierMeta` ในไฟล์เดียวกัน)
+ระดับ `tier` จะกำหนดป้ายประเภทผลลัพธ์ให้อัตโนมัติ (ดู `tierMeta` ใน `src/data/achievement-meta.ts`) ส่วน `rank` คือข้อความผลการแข่งขันที่แสดงบนการ์ด ผู้เข้าชมสามารถกด **แสดงข้อมูลผลการแข่งขัน** เพื่อย่อ/ขยายรายละเอียดได้
+
+ประเภทผลลัพธ์ (`tier`) ที่รองรับ:
+
+- **อันดับ / ถ้วย:** `champion`, `runner-up`, `runner-up-2`, `third`, `fourth`, `top3`, `top4`, `top5`, `top6`
+- **รอบการแข่งขัน:** `top8`, `top10`, `top12`, `top16`, `top32`, `top64`, `grand-final`, `semifinal`, `group-stage`, `playoff`, `qualified`, `participated`
+- **รางวัลพิเศษ:** `mvp`, `best-team`, `fair-play`, `special`, `other`
+
+ถ้าต้องการข้อความแบบเฉพาะ เช่น `เข้ารอบ 16 ทีมสุดท้าย` ให้ใส่ในฟิลด์ `rank` แล้วเลือก `tier` ที่ใกล้เคียงที่สุด (หรือ `other`)
 
 ### 6. เพิ่มรูปภาพจริง — 3 ขั้นตอน
 
